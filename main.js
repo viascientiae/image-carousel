@@ -1,3 +1,5 @@
+import { imagesInfo } from "./imagesInfo.js";
+
 const mainElement = document.createElement("main");
 document.body.appendChild(mainElement);
 
@@ -8,7 +10,6 @@ prevBtn.textContent = "Previous";
 const nextBtn = document.createElement("button");
 nextBtn.textContent = "Next";
 const imageFrame = document.createElement("div");
-imageFrame.innerHTML = `<p>Image Frame</p>`;
 
 imageCarousel.append(prevBtn, imageFrame, nextBtn);
 
