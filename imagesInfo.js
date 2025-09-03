@@ -33,7 +33,7 @@ export let imagesInfo = [
         src: "/images/pexels-rishi-ramoutar-3463164-5176713.jpg",
         alt: "Macchu Picchu",
         credits: "Photo by Rishi Ramoutar",
-        hpyerlink: "https://www.pexels.com/photo/a-man-in-the-mountain-exploring-an-ancient-ruins-5176713/"
+        hyperlink: "https://www.pexels.com/photo/a-man-in-the-mountain-exploring-an-ancient-ruins-5176713/"
     },
     {
         src: "/images/pexels-sudipta-1603650.jpg",

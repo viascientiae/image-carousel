@@ -24,11 +24,18 @@ carouselImg.style.height = "400px";
 
 carouselImgFrame.appendChild(carouselImg);
 
+const carouselImgCredits = document.createElement("div");
+carouselImgCredits.innerHTML = `<p>Image credits: <a id="image-credits" href="${imagesInfo[0].hyperlink}">${imagesInfo[0].credits}</a></p>`;
+carouselImgFrame.append(carouselImgCredits);
+
 prevBtn.addEventListener("click", function (e) {
-  let index = imagesInfo.findIndex(image => image.alt === carouselImg.alt);
+  let index = imagesInfo.findIndex((image) => image.alt === carouselImg.alt);
   let newIndex = index <= 0 ? imagesInfo.length - 1 : index - 1;
   carouselImg.src = imagesInfo[newIndex].src;
   carouselImg.alt = imagesInfo[newIndex].alt;
+  const imageCredits = document.getElementById("image-credits");
+  imageCredits.href = imagesInfo[newIndex].hyperlink;
+  imageCredits.textContent = imagesInfo[newIndex].credits;
   carouselImgBtns.forEach((btn, index) => {
     btn.style.background = index === newIndex ? "black" : "white";
   });
@@ -39,6 +46,9 @@ nextBtn.addEventListener("click", function () {
   let newIndex = index >= imagesInfo.length - 1 ? 0 : index + 1;
   carouselImg.src = imagesInfo[newIndex].src;
   carouselImg.alt = imagesInfo[newIndex].alt;
+  const imageCredits = document.getElementById("image-credits");
+  imageCredits.href = imagesInfo[newIndex].hyperlink;
+  imageCredits.textContent = imagesInfo[newIndex].credits;
   carouselImgBtns.forEach((btn, index) => {
     btn.style.background = index === newIndex ? "black" : "white";
   });
@@ -58,12 +68,15 @@ imagesInfo.map((image, index) => {
   btn.addEventListener("click", function () {
     carouselImg.src = image.src;
     carouselImg.alt = image.alt;
+    const imageCredits = document.getElementById("image-credits");
+    imageCredits.href = image.hyperlink;
+    imageCredits.textContent = image.credits;
   });
   carouselImgBtnsContainer.appendChild(btn);
 });
 
 let carouselImgBtns = document.querySelectorAll(".carousel-image-button");
-carouselImgBtns.forEach(btn => {
+carouselImgBtns.forEach((btn) => {
   btn.addEventListener("click", function (e) {
     carouselImgBtns.forEach((btn) => (btn.style.background = "white"));
     e.target.style.background = "black";
