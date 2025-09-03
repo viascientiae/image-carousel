@@ -3,24 +3,27 @@ import { imagesInfo } from "./imagesInfo.js";
 const mainElement = document.createElement("main");
 document.body.appendChild(mainElement);
 
+const h1 = document.createElement("h1");
+h1.textContent = "Image Carousel";
+mainElement.appendChild(h1);
+
 const imageCarousel = document.createElement("div");
 
 const prevBtn = document.createElement("button");
-prevBtn.textContent = "Previous";
+prevBtn.classList.add("carousel-navigation-button");
+prevBtn.textContent = "<";
 
 const nextBtn = document.createElement("button");
-nextBtn.textContent = "Next";
+nextBtn.classList.add("carousel-navigation-button");
+nextBtn.textContent = ">";
 
 const carouselImgFrame = document.createElement("div");
 imageCarousel.append(prevBtn, carouselImgFrame, nextBtn);
 
 mainElement.appendChild(imageCarousel);
-
 const carouselImg = document.createElement("img");
 carouselImg.src = imagesInfo[0].src;
 carouselImg.alt = imagesInfo[0].alt;
-carouselImg.style.width = "600px";
-carouselImg.style.height = "400px";
 
 carouselImgFrame.appendChild(carouselImg);
 
@@ -95,3 +98,37 @@ setInterval(function () {
     btn.style.background = index === newIndex ? "black" : "white";
   });
 }, 5000);
+
+mainElement.style.display = "flex";
+mainElement.style.flexDirection = "column";
+mainElement.style.alignItems = "space-around";
+
+h1.style.textAlign = "center";
+h1.style.marginTop = "0";
+h1.style.marginBottom = "20px";
+
+imageCarousel.style.margin = "10px auto";
+imageCarousel.style.display = "flex";
+imageCarousel.style.flexDirection = "row";
+imageCarousel.style.alignItems = "center";
+imageCarousel.style.justifyContent = "center";
+
+carouselImgFrame.style.display = "flex";
+carouselImgFrame.style.flexDirection = "column";
+carouselImgFrame.style.alignItems = "center";
+carouselImgFrame.style.justifyContent = "center";
+carouselImgFrame.style.width = "600px";
+
+carouselImg.style.height = "400px";
+
+const carouselNavBtn = document.querySelectorAll(".carousel-navigation-button");
+carouselNavBtn.forEach((btn) => {
+  btn.style.width = "50px";
+  btn.style.height = "50px";
+  btn.style.borderRadius = "100%";
+  btn.style.border = "none";
+  btn.style.fontSize = "32px";
+  btn.style.margin = "-60px";
+  btn.style.zIndex = "1";
+  btn.style.opacity = "0.75";
+});
