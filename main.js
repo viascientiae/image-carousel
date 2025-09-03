@@ -82,3 +82,16 @@ carouselImgBtns.forEach((btn) => {
     e.target.style.background = "black";
   });
 });
+
+setInterval(function () {
+  let index = imagesInfo.findIndex((image) => image.alt === carouselImg.alt);
+  let newIndex = index >= imagesInfo.length - 1 ? 0 : index + 1;
+  carouselImg.src = imagesInfo[newIndex].src;
+  carouselImg.alt = imagesInfo[newIndex].alt;
+  const imageCredits = document.getElementById("image-credits");
+  imageCredits.href = imagesInfo[newIndex].hyperlink;
+  imageCredits.textContent = imagesInfo[newIndex].credits;
+  carouselImgBtns.forEach((btn, index) => {
+    btn.style.background = index === newIndex ? "black" : "white";
+  });
+}, 5000);
